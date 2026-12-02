@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173f4f" />
+    <meta
+      name="description"
+      content="Offline, client-side file encryption and decryption using Web Crypto API (AES-256-GCM + PBKDF2) and ReadableStream."
+    />
+    <title>Offline File Encryptor — openSUSE Hack Week</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <nav class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <svg
+            class="brand-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="brand-name">Offline File Encryptor</span>
+        </div>
+        <span class="topbar-meta">100% Client-Side</span>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section class="card">
+        <header class="card-header">
+          <h1>Encrypt &amp; Decrypt Files Locally</h1>
+          <p class="subtitle">
+            Uses <code>AES-256-GCM</code>, <code>PBKDF2-SHA256</code>, and
+            <code>ReadableStream</code> directly in your browser.
+          </p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Operation mode">
+          <button
+            type="button"
+            class="tab active"
+            id="tab-encrypt"
+            role="tab"
+            aria-selected="true"
+          >
+            Encrypt
+          </button>
+          <button
+            type="button"
+            class="tab"
+            id="tab-decrypt"
+            role="tab"
+            aria-selected="false"
+          >
+            Decrypt
+          </button>
+        </div>
+
+        <form id="crypto-form" novalidate>
+          <div id="drop-zone" class="drop-zone" tabindex="0">
+            <input type="file" id="file-input" hidden />
+            <div class="drop-content">
+              <svg
+                class="drop-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="drop-title" id="drop-title">
+                Drop a file here, or <span class="link">select from disk</span>
+              </p>
+              <p class="drop-meta" id="file-meta">
+                Streamed in 64 KiB authenticated chunks
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="passphrase">Passphrase</label>
+            <div class="input-row">
+              <input
+                type="password"
+                id="passphrase"
+                placeholder="Enter passphrase"
+                autocomplete="off"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-pass"
+                class="ghost-btn"
+                aria-label="Toggle passphrase visibility"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="options" id="encrypt-options">
+            <label class="checkbox">
+              <input type="checkbox" id="gzip-toggle" checked />
+              <span>Compress with <code>gzip</code> before encryption</span>
+            </label>
+          </div>
+
+          <button type="submit" id="submit-btn" class="primary-btn" disabled>
+            Encrypt &amp; Download
+          </button>
+
+          <div id="progress-wrap" class="progress-wrap hidden" aria-live="polite">
+            <div class="progress-header">
+              <span id="progress-label">Processing...</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+          </div>
+
+          <div id="status-msg" class="status hidden" role="status"></div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Format: <code>OFECRYPT v1</code> &bull; 600,000 PBKDF2-SHA256
+          iterations &bull; No server upload
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
