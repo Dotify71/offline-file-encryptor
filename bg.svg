@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112f3c" />
+      <stop offset="55%" stop-color="#173f4f" />
+      <stop offset="100%" stop-color="#1d5263" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#sky)" />
+  <rect width="1440" height="900" fill="url(#grid)" />
+
+  <!-- Subtle topographic waves -->
+  <path
+    d="M0,650 C260,560 480,740 760,640 C1020,550 1240,680 1440,600 L1440,900 L0,900 Z"
+    fill="#73ba25"
+    fill-opacity="0.10"
+  />
+  <path
+    d="M0,720 C320,640 580,800 900,700 C1160,620 1320,730 1440,690 L1440,900 L0,900 Z"
+    fill="#73ba25"
+    fill-opacity="0.16"
+  />
+  <path
+    d="M0,790 C360,740 700,840 1040,770 C1240,730 1360,780 1440,760 L1440,900 L0,900 Z"
+    fill="#0e2934"
+    fill-opacity="0.55"
+  />
+
+  <!-- Soft corner glow -->
+  <circle cx="1260" cy="140" r="220" fill="#73ba25" fill-opacity="0.08" />
+  <circle cx="180" cy="180" r="160" fill="#35b9ab" fill-opacity="0.07" />
+</svg>
