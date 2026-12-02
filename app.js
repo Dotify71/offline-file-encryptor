@@ -96,8 +96,14 @@ function downloadBlob(bytes, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-tabEncrypt.addEventListener("click", () => setMode("encrypt"));
-tabDecrypt.addEventListener("click", () => setMode("decrypt"));
+tabEncrypt.addEventListener("click", () => {
+  passphraseInput.value = "";
+  setMode("encrypt");
+});
+tabDecrypt.addEventListener("click", () => {
+  passphraseInput.value = "";
+  setMode("decrypt");
+});
 
 dropZone.addEventListener("click", () => fileInput.click());
 dropZone.addEventListener("keydown", (e) => {
