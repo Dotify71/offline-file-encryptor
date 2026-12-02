@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency, 100% client-side file encryption and decryption web app built with the browser **Web Crypto API** (`AES-256-GCM` + `PBKDF2-SHA256`), **ReadableStream**, and **CompressionStream**.
 
-Built for [openSUSE Hack Week 26 — An offline file encryption webpage](https://hackweek.opensuse.org/26/projects/an-offline-file-encryption-webpage).
+Built for [openSUSE Hack Week 26 - An offline file encryption webpage](https://hackweek.opensuse.org/26/projects/an-offline-file-encryption-webpage).
 
 ## Features
 
