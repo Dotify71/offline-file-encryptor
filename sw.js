@@ -1,9 +1,9 @@
-const CACHE_NAME = "offline-file-encryptor-v5";
+const CACHE_NAME = "offline-file-encryptor-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
-  "./app.js?v=4",
+  "./app.js?v=5",
   "./crypto.js",
   "./bg.svg",
   "./manifest.json"

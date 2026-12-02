@@ -96,12 +96,26 @@ function downloadBlob(bytes, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-tabEncrypt.addEventListener("click", () => {
+function resetState() {
+  selectedFile = null;
+  fileInput.value = "";
+  dropTitle.innerHTML =
+    'Drop a file here, or <span class="link">select from disk</span>';
+  fileMeta.textContent = "Streamed in 64 KiB authenticated chunks";
   passphraseInput.value = "";
+  passphraseInput.type = "password";
+  togglePassBtn.textContent = "Show";
+  progressWrap.classList.add("hidden");
+  progressBar.style.width = "0%";
+  clearStatus();
+}
+
+tabEncrypt.addEventListener("click", () => {
+  if (mode !== "encrypt") resetState();
   setMode("encrypt");
 });
 tabDecrypt.addEventListener("click", () => {
-  passphraseInput.value = "";
+  if (mode !== "decrypt") resetState();
   setMode("decrypt");
 });
 
