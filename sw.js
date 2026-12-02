@@ -1,4 +1,4 @@
-const CACHE_NAME = "offline-file-encryptor-v3";
+const CACHE_NAME = "offline-file-encryptor-v4";
 const ASSETS = [
   "./",
   "./index.html",

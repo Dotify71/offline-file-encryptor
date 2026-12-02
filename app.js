@@ -145,6 +145,9 @@ form.addEventListener("submit", async (e) => {
   updateSubmitState();
 
   const passphrase = passphraseInput.value;
+  passphraseInput.value = "";
+  passphraseInput.type = "password";
+  togglePassBtn.textContent = "Show";
   const startedAt = performance.now();
 
   try {
