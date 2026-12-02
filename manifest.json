@@ -1,0 +1,22 @@
+{
+  "name": "Offline File Encryptor",
+  "short_name": "FileEncryptor",
+  "description": "Offline zero-server file encryption and decryption using Web Crypto API (AES-256-GCM + PBKDF2).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#173f4f",
+  "share_target": {
+    "action": "./index.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "file",
+          "accept": ["*/*"]
+        }
+      ]
+    }
+  }
+}
